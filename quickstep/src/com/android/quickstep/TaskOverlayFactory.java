@@ -133,6 +133,7 @@ public class TaskOverlayFactory {
             DesktopSystemShortcut.Companion.createFactory(),
             ExternalDisplaySystemShortcut.Companion.createFactory(),
             AspectRatioSystemShortcut.Companion.createFactory(),
+            OrientationSystemShortcut.Companion.createFactory(),
             TaskShortcutFactory.WELLBEING,
             TaskShortcutFactory.SAVE_APP_PAIR,
             TaskShortcutFactory.SCREENSHOT,
