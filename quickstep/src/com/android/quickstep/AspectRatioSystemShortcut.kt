@@ -79,6 +79,14 @@ class AspectRatioSystemShortcut(
                         // Only available when the feature flag is on.
                         !universalResizableByDefault() -> null
 
+                        !viewContainer
+                            .asContext()
+                            .resources
+                            .getBoolean(
+                                com.android.internal.R.bool
+                                    .config_appCompatUserAppAspectRatioSettingsIsEnabled
+                            ) -> null
+
                         // The option is only shown on sw600dp+ screens (checked by isTablet)
                         !viewContainer.deviceProfile.deviceProperties.isTablet -> null
 
