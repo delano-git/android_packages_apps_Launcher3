@@ -104,6 +104,24 @@ object LauncherPrefsExt {
             true,
             EncryptionType.SECURE_SETTINGS,
         )
+    @JvmField val WORKSPACE_SHOW_DOCK =
+        backedUpItem(
+            "pref_workspace_show_dock",
+            true,
+            EncryptionType.SECURE_SETTINGS,
+        )
+    @JvmField val WORKSPACE_DOCK_BACKGROUND =
+        backedUpItem(
+            "pref_workspace_dock_background",
+            false,
+            EncryptionType.SECURE_SETTINGS,
+        )
+    @JvmField val WORKSPACE_DOCK_BORDER =
+        backedUpItem(
+            "pref_workspace_dock_border",
+            false,
+            EncryptionType.SECURE_SETTINGS,
+        )
     @JvmField val LAUNCHER_BLUR_ENABLED =
         backedUpItem(AxBlurConfig.KEY_LAUNCHER_BLUR_ENABLED, AxBlurConfig.DEFAULT_LAUNCHER_BLUR_ENABLED, EncryptionType.SECURE_SETTINGS)
     const val LAUNCHER_BLUR_MAX_RADIUS_PX = 175
@@ -210,6 +228,8 @@ object LauncherPrefsExt {
         backedUpItem("pref_disable_adaptive_icons", false, EncryptionType.SECURE_SETTINGS)
     @JvmField val DRAWER_OPEN_KEYBOARD =
         backedUpItem("pref_drawer_open_keyboard", false, EncryptionType.SECURE_SETTINGS)
+    @JvmField val ALL_APPS_SEARCH_BAR_BOTTOM =
+        backedUpItem("pref_all_apps_search_bar_bottom", false, EncryptionType.SECURE_SETTINGS)
     @JvmField val SHOW_DESKTOP_LABELS =
         backedUpItem("pref_desktop_show_labels", true, EncryptionType.SECURE_SETTINGS)
     @JvmField val SHOW_DRAWER_LABELS =
@@ -426,6 +446,9 @@ object LauncherPrefsExt {
         WORKSPACE_WALLPAPER_SCROLLING,
         DISABLE_WALLPAPER_ZOOM,
         WORKSPACE_SHOW_TOP_SHADOW,
+        WORKSPACE_SHOW_DOCK,
+        WORKSPACE_DOCK_BACKGROUND,
+        WORKSPACE_DOCK_BORDER,
         LAUNCHER_BLUR_ENABLED,
         LAUNCHER_BLUR_RADIUS_PCT,
         APP_LAUNCH_BLUR_ENABLED,
@@ -449,6 +472,7 @@ object LauncherPrefsExt {
         ALLAPPS_THEMED_ICONS,
         DISABLE_ADAPTIVE_ICONS,
         DRAWER_OPEN_KEYBOARD,
+        ALL_APPS_SEARCH_BAR_BOTTOM,
         SHOW_DESKTOP_LABELS,
         SHOW_DRAWER_LABELS,
         ALL_APPS_DRAWER_COLUMNS,
