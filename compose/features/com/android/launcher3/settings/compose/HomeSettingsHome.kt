@@ -25,6 +25,7 @@ import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.launcher3.AxWorkspaceGesturePrefs
 import com.android.launcher3.Flags
 import com.android.launcher3.LauncherPrefs
+import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherPrefsExt
 import com.android.launcher3.R
 import com.android.launcher3.util.DisplayController
@@ -35,6 +36,10 @@ internal fun HomeScreen(
     onNavigate: (String) -> Unit,
 ) {
     val showRotation = remember { shouldShowRotationPreference(activity) }
+    val isTablet = remember {
+        InvariantDeviceProfile.INSTANCE.get(activity).deviceType ==
+            InvariantDeviceProfile.TYPE_TABLET
+    }
     val googleSearchVisible = rememberPackageEnabled(SEARCH_PACKAGE)
     val showDock = rememberLauncherPreference(LauncherPrefsExt.WORKSPACE_SHOW_DOCK)
     val showDockBackground = rememberLauncherPreference(LauncherPrefsExt.WORKSPACE_DOCK_BACKGROUND)
@@ -71,6 +76,26 @@ internal fun HomeScreen(
                         summaryRes = R.string.home_dock_border_summary,
                     )
                 }
+            }
+        }
+    }
+    if (isTablet) {
+        PreferenceGroup(title = stringResource(R.string.home_settings_taskbar_category)) {
+            item {
+                IntSliderPreference(
+                    item = LauncherPrefsExt.TASKBAR_RECENT_APPS,
+                    titleRes = R.string.home_taskbar_recent_apps_title,
+                    min = 0,
+                    max = LauncherPrefsExt.TASKBAR_RECENT_APPS_MAX,
+                    defaultValue = 0,
+                    valueLabel = {
+                        if (it == 0) {
+                            stringResource(R.string.home_taskbar_recent_apps_off)
+                        } else {
+                            stringResource(R.string.home_settings_count_value, it)
+                        }
+                    },
+                )
             }
         }
     }

@@ -21,6 +21,7 @@ import com.android.launcher3.Flags.enableRecentsInTaskbar
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.LauncherPrefs.Companion.TASKBAR_PINNING
 import com.android.launcher3.LauncherPrefs.Companion.TASKBAR_PINNING_IN_DESKTOP_MODE
+import com.android.launcher3.LauncherPrefsExt
 import com.android.launcher3.config.FeatureFlags.enableTaskbarPinning
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppComponent
@@ -47,7 +48,8 @@ constructor(
         get() = displayController.info.navigationMode == THREE_BUTTONS
 
     val isRecentsEnabled: Boolean
-        get() = enableRecentsInTaskbar()
+        get() =
+            enableRecentsInTaskbar() || launcherPrefs.get(LauncherPrefsExt.TASKBAR_RECENT_APPS) > 0
 
     val isTransient: Boolean
         get() =

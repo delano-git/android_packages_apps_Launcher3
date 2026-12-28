@@ -26,6 +26,8 @@ import com.android.launcher3.BubbleTextView.RunningAppState
 import com.android.launcher3.Flags
 import com.android.launcher3.Flags.enableRecentsInTaskbar
 import com.android.launcher3.Flags.enableTaskbarRecentsThemedIcons
+import com.android.launcher3.LauncherPrefs
+import com.android.launcher3.LauncherPrefsExt
 import com.android.launcher3.graphics.ThemeManager
 import com.android.launcher3.graphics.ThemeManager.ThemeChangeListener
 import com.android.launcher3.model.data.AppPairInfo
@@ -73,8 +75,16 @@ class TaskbarRecentAppsController(
     val enableRecentTasksThrottle =
         DesktopExperienceFlags.ENABLE_TASKBAR_RECENT_TASKS_THROTTLE_BUGFIX.isTrue
 
+    private val maxRecentTasks =
+        LauncherPrefs.get(context)
+            .get(LauncherPrefsExt.TASKBAR_RECENT_APPS)
+            .coerceIn(0, LauncherPrefsExt.TASKBAR_RECENT_APPS_MAX)
+            .let { if (it > 0) it else MAX_RECENT_TASKS }
+
     // TODO(b/343532825): Add a setting to disable Recents even when the flag is on.
-    var canShowRecentApps = enableRecentsInTaskbar()
+    var canShowRecentApps =
+        enableRecentsInTaskbar() ||
+            LauncherPrefs.get(context).get(LauncherPrefsExt.TASKBAR_RECENT_APPS) > 0
         @VisibleForTesting
         set(isEnabledFromTest) {
             field = isEnabledFromTest
@@ -451,7 +461,7 @@ class TaskbarRecentAppsController(
     }
 
     private fun fetchIcons() {
-        if (enableRecentsInTaskbar()) {
+        if (canShowRecentApps) {
             cancelIconLoadRequests() // Cancel any previous requests.
         }
 
@@ -564,12 +574,9 @@ class TaskbarRecentAppsController(
         }
         // Remove the current task.
         val allRecentTasks = allRecentTasks.subList(0, allRecentTasks.size - 1)
-        var shownTasks = dedupeHotseatTasks(allRecentTasks, shownHotseatItems)
-        if (shownTasks.size > MAX_RECENT_TASKS) {
-            // Remove any tasks older than MAX_RECENT_TASKS.
-            shownTasks = shownTasks.subList(shownTasks.size - MAX_RECENT_TASKS, shownTasks.size)
-        }
-        return shownTasks
+        return dedupeHotseatTasks(allRecentTasks, shownHotseatItems)
+            .filterIsInstance<SingleTask>()
+            .takeLast(maxRecentTasks)
     }
 
     private fun dedupeHotseatTasks(

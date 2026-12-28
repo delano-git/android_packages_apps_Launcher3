@@ -30,6 +30,8 @@ import static com.android.launcher3.Flags.enableUnfoldStateAnimation;
 import static com.android.launcher3.LauncherPrefs.TASKBAR_PINNING;
 import static com.android.launcher3.LauncherPrefs.TASKBAR_PINNING_IN_DESKTOP_MODE;
 import static com.android.launcher3.LauncherPrefs.TASKBAR_PINNING_KEY;
+import static com.android.launcher3.LauncherPrefsExt.TASKBAR_RECENT_APPS;
+import static com.android.launcher3.LauncherPrefsExt.TASKBAR_RECENT_APPS_KEY;
 import static com.android.launcher3.statehandlers.DesktopVisibilityController.INACTIVE_DESK_ID;
 import static com.android.launcher3.taskbar.TaskbarDesktopExperienceFlags.enableAutoStashConnectedDisplayTaskbar;
 import static com.android.launcher3.taskbar.growth.GrowthConstants.BROADCAST_SHOW_NUDGE;
@@ -239,7 +241,7 @@ public class TaskbarManagerImpl implements DisplayDecorationListener {
                 @Override
                 public void onPrefChanged(String key) {
                     boolean isTaskbarPinningChanged = TASKBAR_PINNING_KEY.equals(key);
-                    if (isTaskbarPinningChanged) {
+                    if (isTaskbarPinningChanged || TASKBAR_RECENT_APPS_KEY.equals(key)) {
                         recreateTaskbars();
                     }
                 }
@@ -813,7 +815,8 @@ public class TaskbarManagerImpl implements DisplayDecorationListener {
         LauncherPrefs.get(context).addListener(
                 mTaskbarPinningPreferenceChangeListener,
                 TASKBAR_PINNING,
-                TASKBAR_PINNING_IN_DESKTOP_MODE);
+                TASKBAR_PINNING_IN_DESKTOP_MODE,
+                TASKBAR_RECENT_APPS);
     }
 
 
@@ -1214,7 +1217,8 @@ public class TaskbarManagerImpl implements DisplayDecorationListener {
         LauncherPrefs.get(mBaseContext).removeListener(
                 mTaskbarPinningPreferenceChangeListener,
                 TASKBAR_PINNING,
-                TASKBAR_PINNING_IN_DESKTOP_MODE);
+                TASKBAR_PINNING_IN_DESKTOP_MODE,
+                TASKBAR_RECENT_APPS);
 
         removeActivityCallbacksAndListeners();
         destroySharedStateForAllDisplays();

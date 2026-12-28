@@ -36,6 +36,7 @@ internal const val KEY_WORKSPACE_SHOW_TOP_SHADOW = "pref_workspace_show_top_shad
 internal const val KEY_WORKSPACE_SHOW_DOCK = "pref_workspace_show_dock"
 internal const val KEY_WORKSPACE_DOCK_BACKGROUND = "pref_workspace_dock_background"
 internal const val KEY_WORKSPACE_DOCK_BORDER = "pref_workspace_dock_border"
+internal const val KEY_TASKBAR_RECENT_APPS = "pref_taskbar_recent_apps"
 internal const val KEY_LAUNCHER_BLUR_ENABLED = "pulse_launcher_blur_enabled"
 internal const val KEY_LAUNCHER_BLUR_RADIUS_PCT = "pulse_launcher_blur_radius_pct"
 internal const val KEY_WORKSPACE_ROUNDED_WIDGETS = "pref_workspace_rounded_widgets"
