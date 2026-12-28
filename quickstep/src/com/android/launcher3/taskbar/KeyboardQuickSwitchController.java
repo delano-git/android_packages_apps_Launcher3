@@ -263,7 +263,8 @@ public final class KeyboardQuickSwitchController implements
         mWasDesktopTaskFilteredOut = false;
 
         if (enableAltTabKqsFlatenning.isTrue()) {
-            processLoadedTasksCombined(tasks, taskIdsToExclude, openedFromTaskbar);
+            processLoadedTasksCombined(
+                    tasks, taskIdsToExclude, openedFromTaskbar, shouldShowDesktopTasks);
         } else if (shouldShowDesktopTasks) {
             processLoadedTasksOnDesktop(tasks, taskIdsToExclude);
         } else {
@@ -292,8 +293,14 @@ public final class KeyboardQuickSwitchController implements
         mNumHiddenTasks = hiddenTasks.size();
     }
 
+    private boolean isTaskbarRecentTask(GroupTask task) {
+        return task instanceof SingleTask singleTask
+                && mControllers.taskbarRecentAppsController.getShownTaskIds().contains(
+                        singleTask.getTask().key.id);
+    }
+
     private void processLoadedTasksCombined(List<GroupTask> tasks, Set<Integer> taskIdsToExclude,
-            boolean openedFromTaskbar) {
+            boolean openedFromTaskbar, boolean shouldShowDesktopTasks) {
         Stream<GroupTask> allTasks = tasks.stream()
                 .flatMap(task -> {
                     // In case of DesktopTasks, convert each contained task into a new DesktopTask
@@ -306,7 +313,9 @@ public final class KeyboardQuickSwitchController implements
 
                     return Stream.of(task);
                 })
-                .filter(task -> !openedFromTaskbar || task instanceof DesktopTask)
+                .filter(task -> !openedFromTaskbar
+                        || (shouldShowDesktopTasks
+                                ? task instanceof DesktopTask : isTaskbarRecentTask(task)))
                 .filter(task -> shouldIncludeTask(task, taskIdsToExclude))
                 .filter(this::shouldIncludeTaskBasedOnProjectedMode)
                 .sorted(combinedTasksComparator());
