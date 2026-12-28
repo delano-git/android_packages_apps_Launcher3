@@ -122,6 +122,10 @@ object LauncherPrefsExt {
             false,
             EncryptionType.SECURE_SETTINGS,
         )
+    const val TASKBAR_RECENT_APPS_KEY = "pref_taskbar_recent_apps"
+    const val TASKBAR_RECENT_APPS_MAX = 10
+    @JvmField val TASKBAR_RECENT_APPS =
+        backedUpItem(TASKBAR_RECENT_APPS_KEY, 0, EncryptionType.SECURE_SETTINGS)
     @JvmField val LAUNCHER_BLUR_ENABLED =
         backedUpItem(AxBlurConfig.KEY_LAUNCHER_BLUR_ENABLED, AxBlurConfig.DEFAULT_LAUNCHER_BLUR_ENABLED, EncryptionType.SECURE_SETTINGS)
     const val LAUNCHER_BLUR_MAX_RADIUS_PX = 175
@@ -449,6 +453,7 @@ object LauncherPrefsExt {
         WORKSPACE_SHOW_DOCK,
         WORKSPACE_DOCK_BACKGROUND,
         WORKSPACE_DOCK_BORDER,
+        TASKBAR_RECENT_APPS,
         LAUNCHER_BLUR_ENABLED,
         LAUNCHER_BLUR_RADIUS_PCT,
         APP_LAUNCH_BLUR_ENABLED,

@@ -51,6 +51,9 @@
     <string name="home_dock_background_summary">Show a capsule bar behind dock apps</string>
     <string name="home_dock_border_title">Dock outline</string>
     <string name="home_dock_border_summary">Draw a subtle glass border around the dock bar</string>
+    <string name="home_settings_taskbar_category">Taskbar</string>
+    <string name="home_taskbar_recent_apps_title">Recent apps in taskbar</string>
+    <string name="home_taskbar_recent_apps_off">Off</string>
     <string name="home_settings_icons_category">Icons</string>
     <string name="icon_settings_title">Icon settings</string>
     <string name="icon_settings_summary">Choose icon packs and themed icon sources</string>
