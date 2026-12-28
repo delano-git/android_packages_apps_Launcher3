@@ -25,12 +25,14 @@ import static com.android.launcher3.util.SplitConfigurationOptions.STAGE_POSITIO
 
 import android.app.FreeformLauncher;
 import android.content.ComponentName;
+import android.content.Context;
 import android.provider.Settings;
 import android.view.View;
 import android.window.DesktopExperienceFlags;
 
 import androidx.annotation.Nullable;
 
+import com.android.internal.policy.DesktopModeCompatPolicy;
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.R;
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent;
@@ -91,11 +93,20 @@ public interface TaskShortcutFactory {
     }
 
     static boolean isFreeformAvailable(RecentsViewContainer container, Task task) {
-        return task.isDockable
-                && Settings.Global.getInt(
-                        container.asContext().getContentResolver(),
+        final Context context = container.asContext();
+        if (!task.isDockable) {
+            return false;
+        }
+        if (DesktopModeStatus.isDesktopModeSupportedOnDisplay(context, context.getDisplay())) {
+            final Task.TaskKey key = task.key;
+            return !new DesktopModeCompatPolicy(context).shouldDisableDesktopEntryPoints(
+                    key.baseActivity != null ? key.baseActivity.getPackageName() : null,
+                    key.numActivities, key.isTopActivityNoDisplay,
+                    key.isActivityStackTransparent, key.topActivityType);
+        }
+        return Settings.Global.getInt(context.getContentResolver(),
                         Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 0) != 0
-                && !DesktopModeStatus.canEnterDesktopMode(container.asContext());
+                && !DesktopModeStatus.canEnterDesktopMode(context);
     }
 
     TaskShortcutFactory APP_INFO = new TaskShortcutFactory() {
@@ -303,7 +314,7 @@ public interface TaskShortcutFactory {
             }
 
             return Collections.singletonList(new FreeformSystemShortcut(
-                    R.drawable.ic_caption_desktop_button_foreground,
+                    R.drawable.ic_overview_freeform,
                     R.string.recent_task_option_freeform, container, taskContainer,
                     LAUNCHER_SYSTEM_SHORTCUT_FREE_FORM_TAP));
         }

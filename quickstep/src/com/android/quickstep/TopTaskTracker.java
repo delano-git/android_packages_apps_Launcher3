@@ -424,7 +424,7 @@ public class TopTaskTracker extends ISplitScreenListener.Stub implements TaskSta
     private static boolean isBubbleTask(TaskInfo task) {
         if (task == null) return false;
         if (task.isAppBubble) return true;
-        return task.getWindowingMode() == WINDOWING_MODE_MULTI_WINDOW
+        return (task.getWindowingMode() == WINDOWING_MODE_MULTI_WINDOW || task.isFreeform())
                 && task.configuration.windowConfiguration.isAlwaysOnTop();
     }
 
